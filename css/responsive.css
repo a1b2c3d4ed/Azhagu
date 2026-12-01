@@ -1,0 +1,63 @@
+/* =========================================================
+   responsive.css  -  Tablet and mobile layouts
+   Loaded AFTER style.css so these rules override it.
+   ========================================================= */
+
+/* ---------- Large tablets / small laptops (max 1024px) ---------- */
+@media (max-width: 1024px) {
+  .category-grid { grid-template-columns: repeat(3, 1fr); }
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .cart-layout { grid-template-columns: 1fr 320px; }
+}
+
+/* ---------- Tablets (max 860px) : mobile menu appears ---------- */
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-flex; }
+
+  /* Navigation becomes a dropdown panel under the header */
+  .nav-menu {
+    position: fixed; top: 0; left: 0; width: min(300px, 82%); height: 100%;
+    flex-direction: column; gap: 0; padding: 5rem 1.5rem 2rem;
+    background: var(--white); box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15);
+    transform: translateX(-100%); transition: transform 0.35s ease; z-index: 120;
+  }
+  .nav-menu.open { transform: none; }
+  .nav-menu li { border-bottom: 1px solid var(--border); }
+  .nav-menu a { display: block; padding: 1rem 0; font-size: 1.05rem; }
+  .nav-menu a::after { display: none; }
+
+  .logo { font-size: 1.4rem; }
+  .about { grid-template-columns: 1fr; gap: 2rem; }
+  .about-image img { aspect-ratio: 16 / 11; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust { grid-template-columns: 1fr; margin-top: -1.6rem; }
+  .section { padding: 3.5rem 0; }
+
+  .cart-layout { grid-template-columns: 1fr; }
+  .cart-summary { position: static; }
+}
+
+/* ---------- Phones (max 560px) ---------- */
+@media (max-width: 560px) {
+  .announcement { font-size: 0.75rem; }
+  .hero { min-height: 68vh; }
+  .hero-text { font-size: 1rem; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+  .product-grid { gap: 0.9rem; }
+  .product-body { padding: 0.8rem; }
+  .product-name { font-size: 0.88rem; }
+  .product-price strong { font-size: 1.05rem; }
+  .product-price { gap: 0.3rem; }
+  .btn { padding: 0.65rem 1.2rem; font-size: 0.85rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .promo { padding: 4rem 0; }
+
+  /* Cart rows stack neatly */
+  .cart-item { grid-template-columns: 72px 1fr auto; gap: 0.8rem; }
+  .cart-item img { width: 72px; height: 72px; }
+  .cart-item .qty-control { grid-column: 2; justify-self: start; }
+  .cart-item .line-total { grid-column: 3; grid-row: 2; }
+  .search-panel form { flex-direction: row; }
+}
